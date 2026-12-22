@@ -743,8 +743,8 @@ fun AnimatedBatteryIndicator(
     val fillColor = when {
         gameMode && isWired -> Color(0xFF00F0FF)
         gameMode && validPct == null -> Color(0xFF64748B)
-        gameMode && validPct <= 15 -> Color(0xFFFF3B5C)
-        gameMode && validPct <= 35 -> Color(0xFF8B5CF6)
+        gameMode && validPct != null && validPct <= 15 -> Color(0xFFFF3B5C)
+        gameMode && validPct != null && validPct <= 35 -> Color(0xFF8B5CF6)
         gameMode -> Color(0xFF22FF88)
         isWired -> if (colors.isDarkSurface) Color(0xFF38BDF8) else Color(0xFF0284C7)
         validPct == null -> Color.Transparent
