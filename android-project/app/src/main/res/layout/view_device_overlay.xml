@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/overlayBackdrop"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#80000000"
+    android:clickable="true"
+    android:focusable="true">
+
+    <!-- Compact bottom half-card with rounded top corners, Day/Night framing, and moving device-tinted glow -->
+    <LinearLayout
+        android:id="@+id/overlayCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bg_overlay_sheet"
+        android:clickable="true"
+        android:elevation="20dp"
+        android:focusable="true"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="24dp">
+
+        <View
+            android:id="@+id/viewOverlayHandle"
+            android:layout_width="36dp"
+            android:layout_height="4dp"
+            android:layout_marginBottom="14dp"
+            android:background="@color/border_hairline" />
+
+        <TextView
+            android:id="@+id/tvOverlayStateBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:paddingStart="12dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="4dp"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/tvOverlayDeviceName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:maxLines="2"
+            android:textSize="20sp" />
+
+        <TextView
+            android:id="@+id/tvOverlayDeviceMeta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
+            android:textSize="12sp" />
+
+        <!-- Artwork container with animated moving ground shadow/glow directly beneath cutout -->
+        <FrameLayout
+            android:layout_width="156dp"
+            android:layout_height="148dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="10dp">
+
+            <View
+                android:id="@+id/viewOverlayUnderGlow"
+                android:layout_width="124dp"
+                android:layout_height="30dp"
+                android:layout_gravity="bottom|center_horizontal"
+                android:layout_marginBottom="4dp" />
+
+            <ImageView
+                android:id="@+id/ivOverlayDeviceCutout"
+                android:layout_width="132dp"
+                android:layout_height="132dp"
+                android:layout_gravity="top|center_horizontal"
+                android:background="@null"
+                android:clickable="false"
+                android:contentDescription="@string/app_name"
+                android:focusable="false"
+                android:importantForAccessibility="yes"
+                android:scaleType="fitCenter" />
+        </FrameLayout>
+
+        <View
+            android:id="@+id/viewOverlayDivider"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginBottom="12dp"
+            android:background="@color/border_hairline" />
+
+        <TextView
+            android:id="@+id/tvOverlayLine1"
+            style="@style/OverlayMetricLine" />
+
+        <TextView
+            android:id="@+id/tvOverlayLine2"
+            style="@style/OverlayMetricLine"
+            android:layout_marginTop="6dp"
+            android:textSize="13sp" />
+
+        <ProgressBar
+            android:id="@+id/pbOverlaySignal"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="148dp"
+            android:layout_height="4dp"
+            android:layout_marginTop="10dp"
+            android:max="100"
+            android:progress="0"
+            android:progressDrawable="@drawable/bg_signal_bar"
+            android:visibility="gone" />
+
+        <FrameLayout
+            android:id="@+id/viewOverlayTrack"
+            android:layout_width="96dp"
+            android:layout_height="3dp"
+            android:layout_marginTop="14dp"
+            android:background="@color/surface_subtle">
+
+            <View
+                android:id="@+id/viewOverlayProgress"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_progress_fill"
+                android:transformPivotX="0dp" />
+        </FrameLayout>
+
+        <Button
+            android:id="@+id/btnOverlayDone"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="16dp"
+            android:fontFamily="sans-serif-medium"
+            android:stateListAnimator="@null"
+            android:text="Done"
+            android:textAllCaps="false"
+            android:textSize="14sp" />
+    </LinearLayout>
+</FrameLayout>
